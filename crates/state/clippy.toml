@@ -1,0 +1,22 @@
+# Determinism rules. Canonical copy: determinism/clippy.toml (see spec/determinism.md).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests = true
+
+disallowed-types = [
+    { path = "f32", reason = "floating point is not deterministic across targets; use fixed-point integers" },
+    { path = "f64", reason = "floating point is not deterministic across targets; use fixed-point integers" },
+    { path = "std::collections::HashMap", reason = "iteration order is randomized; use BTreeMap" },
+    { path = "std::collections::HashSet", reason = "iteration order is randomized; use BTreeSet" },
+    { path = "std::time::SystemTime", reason = "time must come from batch data" },
+    { path = "std::time::Instant", reason = "time must come from batch data" },
+]
+
+disallowed-methods = [
+    { path = "std::time::SystemTime::now", reason = "time must come from batch data" },
+    { path = "std::time::Instant::now", reason = "time must come from batch data" },
+    { path = "std::env::var", reason = "the state transition must not depend on the environment" },
+    { path = "std::env::var_os", reason = "the state transition must not depend on the environment" },
+    { path = "std::env::vars", reason = "the state transition must not depend on the environment" },
+]

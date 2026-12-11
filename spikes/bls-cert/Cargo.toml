@@ -1,0 +1,12 @@
+[package]
+name = "spike-bls-cert"
+description = "Spike for M0-NODE-01: a BLS12-381 committee certificate that the EVM can verify with EIP-2537."
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+blst = "0.3"
+hex = "0.4"

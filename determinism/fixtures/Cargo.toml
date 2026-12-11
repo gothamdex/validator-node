@@ -1,0 +1,30 @@
+[package]
+name = "determinism-fixtures"
+description = "Code that breaks each determinism rule on purpose. CI checks that every case is rejected."
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "warn"
+# Determinism rules. Canonical copy: determinism/lints.toml (see spec/determinism.md).
+disallowed_types = "deny"
+disallowed_methods = "deny"
+float_arithmetic = "deny"
+default_numeric_fallback = "deny"
+iter_over_hash_type = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"
+unimplemented = "deny"
+allow_attributes_without_reason = "deny"

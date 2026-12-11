@@ -1,0 +1,33 @@
+[package]
+name = "gothamdex-bft"
+description = "The committee's consensus instances: Malachite with the exchange's types, keys and peers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+gothamdex-consensus.workspace = true
+gothamdex-types.workspace = true
+alloy-primitives = { version = "1.7.3", default-features = false, features = ["std", "serde", "borsh"] }
+anyhow = "1.0.105"
+async-trait = "0.1.89"
+borsh = "1.9.0"
+bytes = "1.11.1"
+libp2p-identity = { version = "0.3.1", features = ["ed25519", "peerid"] }
+# Consensus is not written here: it is Malachite (decision 0001). These
+# crates are its channel interface, its signing traits and its Ed25519 keys.
+malachitebft-app-channel = { package = "arc-malachitebft-app-channel", version = "0.9.0" }
+malachitebft-signing = { package = "arc-malachitebft-signing", version = "0.9.0" }
+malachitebft-signing-ed25519 = { package = "arc-malachitebft-signing-ed25519", version = "0.9.0" }
+malachitebft-sync = { package = "arc-malachitebft-sync", version = "0.9.0" }
+rocksdb = { version = "0.25", default-features = false, features = ["bindgen-runtime", "lz4"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["sync", "time", "rt", "macros"] }
+tracing = "0.1.44"
+
+[lints]
+workspace = true

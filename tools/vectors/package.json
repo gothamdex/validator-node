@@ -1,0 +1,16 @@
+{
+  "name": "gothamdex-vectors",
+  "private": true,
+  "type": "module",
+  "description": "Generates the cross-language test vectors in crates/types/vectors with viem.",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "node eip712.ts && node batch.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  }
+}

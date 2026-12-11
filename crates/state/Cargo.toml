@@ -1,0 +1,39 @@
+[package]
+name = "gothamdex-state"
+description = "State store: account index, Merkle tree and persistence."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+alloy-primitives = { version = "1.7.3", default-features = false, features = ["std"] }
+# Pinned to the commit decision 0002 was tested against: it holds fixes that
+# 1.0.5 lacks (pull requests 965 and 997). Move to a release once one has them.
+nomt = { git = "https://github.com/thrumdev/nomt", rev = "85a29344fe79580c95e53ae4cae305cf28a349db", default-features = false, features = ["borsh"] }
+rocksdb = { version = "0.25", default-features = false, features = ["bindgen-runtime", "lz4"] }
+sha3 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "warn"
+# Determinism rules. Canonical copy: determinism/lints.toml (see spec/determinism.md).
+disallowed_types = "deny"
+disallowed_methods = "deny"
+float_arithmetic = "deny"
+default_numeric_fallback = "deny"
+iter_over_hash_type = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"
+unimplemented = "deny"
+allow_attributes_without_reason = "deny"

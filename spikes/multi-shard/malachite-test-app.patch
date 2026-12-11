@@ -1,0 +1,87 @@
+diff --git a/code/crates/test/app/src/app.rs b/code/crates/test/app/src/app.rs
+index fab7353..1a510cc 100644
+--- a/code/crates/test/app/src/app.rs
++++ b/code/crates/test/app/src/app.rs
+@@ -69,7 +69,11 @@ fn height_params(state: &State, height: Height) -> HeightParams<TestContext> {
+     HeightParams::new(
+         state.get_validator_set(height),
+         state.get_timeouts(height),
+-        state.config.test.target_time,
++        // Spike patch: the middleware may give another target for a height.
++        state
++            .ctx
++            .middleware()
++            .target_time(height, state.config.test.target_time),
+     )
+     .with_vote_extension_policy(vote_extension_policy)
+ }
+@@ -378,9 +382,19 @@ pub async fn run(state: &mut State, channels: &mut Channels<TestContext>) -> eyr
+                 // NOTE: `current_height` has already been incremented in `finalize()`
+                 let params = height_params(state, state.current_height);
+ 
+-                if reply.send(params).is_err() {
+-                    error!("Failed to send StartHeight reply");
+-                }
++                // Spike patch: the middleware may hold the start of the next
++                // height. The reply waits in a task of its own, so that the
++                // application keeps answering every other message meanwhile.
++                let middleware = std::sync::Arc::clone(state.ctx.middleware());
++                let next = state.current_height;
++                tokio::spawn(async move {
++                    while !middleware.start_due(next) {
++                        sleep(Duration::from_millis(1)).await;
++                    }
++                    if reply.send(params).is_err() {
++                        error!("Failed to send StartHeight reply");
++                    }
++                });
+ 
+                 if state.config.test.target_time.is_none() {
+                     sleep(Duration::from_millis(500)).await;
+diff --git a/code/crates/test/app/src/state.rs b/code/crates/test/app/src/state.rs
+index c00eb06..946d2c7 100644
+--- a/code/crates/test/app/src/state.rs
++++ b/code/crates/test/app/src/state.rs
+@@ -458,7 +458,14 @@ impl State {
+         assert_eq!(round, self.current_round);
+ 
+         // Create a new value
+-        let value = self.make_value();
++        // Spike patch: let the middleware choose the value before it is stored, so
++        // that the proposer's own store holds the value it proposes. The app calls
++        // `on_propose_value` once more afterwards; the hook must return the same value.
++        let mut chosen = LocallyProposedValue::new(height, round, self.make_value());
++        self.ctx
++            .middleware()
++            .on_propose_value(&self.ctx, &mut chosen, false);
++        let value = chosen.value;
+ 
+         let proposal = ProposedValue {
+             height,
+diff --git a/code/crates/test/src/middleware.rs b/code/crates/test/src/middleware.rs
+index 4e4e72b..afac5da 100644
+--- a/code/crates/test/src/middleware.rs
++++ b/code/crates/test/src/middleware.rs
+@@ -144,6 +144,22 @@ pub trait Middleware: fmt::Debug + Send + Sync {
+     fn fail_signing(&self, _height: Height, _round: Round) -> bool {
+         false
+     }
++
++    /// Spike patch: whether the application may start `height` now. While this
++    /// answers `false`, the application holds back its reply to `Finalized`.
++    fn start_due(&self, _height: Height) -> bool {
++        true
++    }
++
++    /// Spike patch: the target time the application gives for `height`.
++    /// `configured` is the one from the configuration.
++    fn target_time(
++        &self,
++        _height: Height,
++        configured: Option<core::time::Duration>,
++    ) -> Option<core::time::Duration> {
++        configured
++    }
+ }
+ 
+ #[derive(Copy, Clone, Debug)]

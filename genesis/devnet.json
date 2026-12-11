@@ -1,0 +1,71 @@
+{
+  "chainId": 31337,
+  "vault": "0x0000000000000000000000000000000000000001",
+  "inbox": "0x0000000000000000000000000000000000000002",
+  "settlementToken": 0,
+  "tokens": [
+    { "id": 0, "symbol": "USDC", "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9", "marginBps": 10000 },
+    { "id": 1, "symbol": "USDT", "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707", "marginBps": 10000 }
+  ],
+  "markets": [
+    {
+      "id": 1,
+      "name": "BTC-PERP",
+      "shard": 0,
+      "unit": 100,
+      "minQty": 1,
+      "maxQty": 1000000,
+      "minNotional": 10000000,
+      "bandBps": 200,
+      "initialMarginBps": 1000,
+      "tiers": [{ "above": 1000000000000, "initialMarginBps": 2000 }],
+      "maintenanceMarginBps": 300,
+      "markBandBps": 200,
+      "openInterestCap": 0,
+      "impactNotional": 10000000000,
+      "takerFeePpm": 0,
+      "makerFeePpm": 0,
+      "feed": null,
+      "devPrice": 100000
+    },
+    {
+      "id": 2,
+      "name": "ETH-PERP",
+      "shard": 0,
+      "unit": 100,
+      "minQty": 1,
+      "maxQty": 10000000,
+      "minNotional": 10000000,
+      "bandBps": 500,
+      "initialMarginBps": 1000,
+      "tiers": [{ "above": 1000000000000, "initialMarginBps": 2000 }],
+      "maintenanceMarginBps": 300,
+      "markBandBps": 500,
+      "openInterestCap": 0,
+      "impactNotional": 10000000000,
+      "takerFeePpm": 0,
+      "makerFeePpm": 0,
+      "feed": null,
+      "devPrice": 40000
+    },
+    {
+      "id": 3,
+      "name": "USDT/USDC",
+      "shard": 0,
+      "unit": 100,
+      "minQty": 1,
+      "maxQty": 10000000,
+      "minNotional": 1000000,
+      "bandBps": 1000,
+      "initialMarginBps": 10000,
+      "maintenanceMarginBps": 5000,
+      "impactNotional": 10000000000,
+      "takerFeePpm": 20,
+      "makerFeePpm": 0,
+      "feed": null,
+      "devPrice": 10000,
+      "spot": { "base": 1, "lot": 1000000 }
+    }
+  ],
+  "oracle": null
+}

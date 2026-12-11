@@ -1,0 +1,18 @@
+[package]
+name = "gothamdex-consensus"
+description = "BFT ordering and certificates for the validator committee."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+gothamdex-types.workspace = true
+alloy-primitives = { version = "1.7.3", default-features = false, features = ["std"] }
+alloy-sol-types = { version = "1.7.3", default-features = false, features = ["std"] }
+blst = "0.3.16"
+
+[lints]
+workspace = true

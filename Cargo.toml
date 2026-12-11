@@ -1,0 +1,43 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/types",
+    "crates/engine",
+    "crates/state",
+    "crates/consensus",
+    "crates/bft",
+    "crates/wire",
+    "crates/verifier",
+    "crates/node",
+]
+exclude = ["determinism/fixtures", "spikes/bls-cert", "spikes/multi-shard", "spikes/state-tree"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+repository = "https://github.com/gothamdex/validator-node"
+publish = false
+
+[workspace.dependencies]
+gothamdex-types = { path = "crates/types" }
+gothamdex-engine = { path = "crates/engine" }
+gothamdex-state = { path = "crates/state" }
+gothamdex-consensus = { path = "crates/consensus" }
+gothamdex-bft = { path = "crates/bft" }
+gothamdex-verifier = { path = "crates/verifier" }
+gothamdex-wire = { path = "crates/wire" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "warn"
+
+# Overflow must never wrap silently, in any build: a release node that hits one
+# stops instead of computing a wrong balance.
+[profile.release]
+overflow-checks = true

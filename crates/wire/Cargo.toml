@@ -1,0 +1,17 @@
+[package]
+name = "gothamdex-wire"
+description = "JSON forms of the requests a validator node and an access node take over HTTP."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+gothamdex-types.workspace = true
+alloy-primitives = { version = "1.7.3", features = ["serde"] }
+serde = { version = "1.0.228", features = ["derive"] }
+
+[lints]
+workspace = true

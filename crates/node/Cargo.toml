@@ -1,0 +1,42 @@
+[package]
+name = "gothamdex-node"
+description = "Validator node binary: sequencer, batch builder and L1 settlement."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+gothamdex-bft.workspace = true
+gothamdex-consensus.workspace = true
+gothamdex-engine.workspace = true
+gothamdex-state.workspace = true
+gothamdex-types.workspace = true
+gothamdex-verifier.workspace = true
+gothamdex-wire.workspace = true
+alloy = { version = "2.8.0", default-features = false, features = ["std", "reqwest", "reqwest-rustls-tls", "contract", "provider-http", "rpc-types", "signer-local", "sol-types"] }
+alloy-primitives = { version = "1.7.3", features = ["serde", "k256", "borsh"] }
+alloy-sol-types = "1.7.3"
+anyhow = "1.0.105"
+async-trait = "0.1.89"
+axum = "0.8.9"
+borsh = "1.9.0"
+byteorder = "1.5.0"
+clap = { version = "4.6.7", features = ["derive"] }
+pythnet-sdk = "2.3.1"
+reqwest = { version = "0.13.4", default-features = false, features = ["json", "query", "rustls"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "signal", "sync", "time", "net"] }
+tower-http = { version = "0.6.8", features = ["cors"] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "validator-node"
+path = "src/main.rs"

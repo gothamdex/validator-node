@@ -1,0 +1,24 @@
+[package]
+name = "spike-state-tree"
+description = "Spike for M0-ENG-03: compare state tree libraries on one million accounts."
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+members = [".", "verify-nostd"]
+
+[dependencies]
+jmt = { version = "0.12", default-features = false, features = ["std", "mocks"] }
+sparse-merkle-tree = { version = "0.6.1", default-features = false, features = ["std", "trie"] }
+nomt = { version = "1.0.5", default-features = false, features = ["borsh"] }
+rocksdb = { version = "0.25", default-features = false, features = ["bindgen-runtime", "lz4"] }
+sha3 = "0.10"
+digest = "0.10"
+borsh = "1.3"
+bitvec = "1"
+hex = "0.4"
+anyhow = "1"
+
+[profile.release]
+debug = false

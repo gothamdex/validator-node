@@ -1,0 +1,34 @@
+[package]
+name = "spike-multi-shard"
+description = "Spike for M0-NODE-02: several shards, each with its own Malachite instance, on one set of nodes."
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# The checkout keeps its own workspace: without `exclude`, cargo would treat
+# its crates as members of this one.
+[workspace]
+exclude = ["malachite"]
+
+# Malachite is used from a local checkout because the spike needs one small
+# change to its test application. Run ./fetch-malachite.sh first.
+[dependencies]
+malachitebft-app = { package = "arc-malachitebft-app", path = "malachite/code/crates/app" }
+malachitebft-config = { package = "arc-malachitebft-config", path = "malachite/code/crates/config" }
+malachitebft-core-consensus = { package = "arc-malachitebft-core-consensus", path = "malachite/code/crates/core-consensus" }
+malachitebft-core-types = { package = "arc-malachitebft-core-types", path = "malachite/code/crates/core-types" }
+malachitebft-engine = { package = "arc-malachitebft-engine", path = "malachite/code/crates/engine" }
+malachitebft-signing-ed25519 = { package = "arc-malachitebft-signing-ed25519", path = "malachite/code/crates/signing-ed25519", features = ["rand"] }
+malachitebft-test = { package = "arc-malachitebft-test", path = "malachite/code/crates/test" }
+malachitebft-test-app = { package = "arc-malachitebft-test-app", path = "malachite/code/crates/test/app" }
+
+eyre = "0.6"
+multiaddr = "0.19.1"
+rand = { version = "0.8.5", features = ["std_rng"] }
+tokio = { version = "1.47.1", features = ["full"] }
+tracing = "0.1.41"
+tracing-subscriber = "0.3"
+libc = "0.2"
+
+[profile.release]
+debug = 1

@@ -1,0 +1,38 @@
+[package]
+name = "gothamdex-engine"
+description = "Deterministic state transition function: order book, matching and risk."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+gothamdex-types.workspace = true
+alloy-primitives = { version = "1.7.3", default-features = false, features = ["borsh"] }
+alloy-sol-types = { version = "1.7.3", default-features = false }
+borsh = { version = "1.9.0", default-features = false, features = ["derive"] }
+rs_merkle = { version = "1.5.0", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "warn"
+# Determinism rules. Canonical copy: determinism/lints.toml (see spec/determinism.md).
+disallowed_types = "deny"
+disallowed_methods = "deny"
+float_arithmetic = "deny"
+default_numeric_fallback = "deny"
+iter_over_hash_type = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"
+unimplemented = "deny"
+allow_attributes_without_reason = "deny"
